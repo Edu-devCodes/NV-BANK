@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="./styles/styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <title>Nova-bank</title>
+</head>
+
+<body>
+    <canvas id="background"></canvas>
+      <div class="section">
+            <h1>NOVA-BANK</h1> 
+            <H3>seu novo banco do futuro!</H3>
+             <a class="preview-cadastro" href="cadastro.html">SEJA PARTE</a>
+        </div>
+    <main class="container">
+        <form id="Loginform" action="../src/login.php" method="post">
+            <div class="img"> <img src="assets/logo.webp" alt="logo do site">
+            </div>
+            <div class="input-box">
+                <input placeholder="Usuario" type="email" name="email" required>
+                <i class="bx bxs-user"></i>
+            </div>
+            <div class="input-box">
+                <input placeholder="Senha" type="password" name="passwd">
+                <i class="bx bxs-lock-alt"></i>
+            </div>
+
+            <!-- Área de esqueceu a senha -->
+            <div class="remember-forgot">
+                <label>
+                    <input type="checkbox">
+                    Manter Logado
+                </label>
+                <a href="#">Esqueci a senha</a>
+            </div>
+            <button type="submit" class="login">Login</button>
+
+            <!-- Área de cadastro de usuarios -->
+            <div class="register-link">
+                <p>Não tem uma conta? <a href="cadastro.html" class="link">Registrar</a></p>
+            </div>
+
+        </form>
+
+    </main>
+    <!-- MENSAGEM DE ALERTAS E REDIRECIONAMENTO  -->
+    <script>
+        const urlParams = new URLSearchParams(window.location.search);
+        const status = urlParams.get('status');
+
+        if (status === 'sucesso') {
+            Swal.fire({
+                title: "Sucesso!",
+                text: "Usuário cadastrado com sucesso.",
+                icon: "success",
+                timer: 3000,
+                showConfirmButton: false
+            });
+        } else if (status === 'erro_cadastro') {
+            Swal.fire({
+                title: "Erro!",
+                text: "Erro ao cadastrar usuário!",
+                icon: "error",
+                timer: 3000,
+                showConfirmButton: false
+            });
+
+            // Validando dados campos vazios
+        } else if (status == 'erro_campos_vazios') {
+            Swal.fire({
+                title: "Erro!",
+                text: "Preencha todos os campos!",
+                icon: "error",
+                timer: 2000,
+                showConfirmButton: false
+            });
+
+        } else if (status == 'erro_senha_minima') {
+            Swal.fire({
+                title: "Erro!",
+                text: "A senha deve conter no minino 6 caracteres!",
+                icon: "error",
+                timer: 2000,
+                showConfirmButton: false
+            });
+
+        } else if (status == 'erro_email_invalido') {
+            Swal.fire({
+                title: "Erro!",
+                text: "Fomato de e-mail inválido!",
+                icon: "error",
+                timer: 2000,
+                showConfirmButton: false
+            });
+        } else if (status == 'email_ncadastrado') {
+            Swal.fire('Erro!', 'Email ou senha incorretos!', 'error');
+
+        } else if (status === 'senha_incorreta') {
+            Swal.fire('Erro!', 'Email ou senha incorretos!', 'error');
+
+        } else if (status === 'login_sucesso') {
+            Swal.fire('Sucesso!', 'Login realizado com sucesso!', 'success');
+
+        } else if (status === 'conta_bloqueada_definitivamente') {
+            Swal.fire('Definitivamente', 'Bloquado até analise dos administradores devido atividades suspeitas!', 'info');
+
+        } else if (status === 'login_sucesso') {
+            Swal.fire('Sucesso!', 'Login realizado com sucesso!', 'success');
+
+        } else if (status === 'conta_temporariamente_bloqueada') {
+            Swal.fire('Temporariamente', 'Bloqueado temporáriamente devido a atividades suspeitas!', 'info');
+        }
+
+        // 🔥 Remove os parâmetros da URL depois de executar
+        if (status) {
+            window.history.replaceState({}, document.title, window.location.pathname);
+        }
+
+        // fazendo um canvas com bolinha no fundo
+
+        const canvas = document.getElementById('background');
+        const ctx = canvas.getContext('2d');
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+
+        const numBalls = 100;
+        const balls = [];
+
+        for (let i = 0; i < numBalls; i++) {
+            balls.push({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height,
+                radius: Math.random() * 2 + 1,
+                dx: (Math.random() - 0.5) * 0.5,
+                dy: (Math.random() - 0.5) * 0.5,
+                color: 'white'
+
+            });
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            for (let ball of balls) {
+                // Mover a bolinha
+                ball.x += ball.dx;
+                ball.y += ball.dy;
+
+                // Rebater nas bordas da tela
+                if (ball.x < 0 || ball.x > canvas.width) ball.dx *= -1;
+                if (ball.y < 0 || ball.y > canvas.height) ball.dy *= -1;
+
+                // Desenhar a bolinha
+                ctx.beginPath();
+                ctx.arc(ball.x, ball.y, ball.radius, 0, Math.PI * 2);
+                ctx.fillStyle = ball.color;
+                ctx.fill();
+            }
+
+            requestAnimationFrame(animate);
+        }
+
+        animate();
+    </script>
+</body>
+
+</html>

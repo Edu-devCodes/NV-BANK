@@ -1,0 +1,22 @@
+# Ambiente
+src/.env
+
+# Dependências Composer
+src/vendor/
+
+# Lock file do Composer (MANTER no Git)
+# NÃO ignore composer.lock
+
+# Anotações pessoais
+ideias.md
+
+# Sistema operacional
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Temporários
+*.tmp
+*.bak

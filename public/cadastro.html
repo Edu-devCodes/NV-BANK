@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="./styles/styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <title>Nova-bank</title>
+</head>
+
+<body>
+    <main class="container">
+        <form id="formCadastro" action="../src/register.php" method="post">
+            <div class="img"> <img src="assets/logo.webp" alt="logo do site">
+            </div>
+            <div class="input-box">
+                <input placeholder="Email" type="email" name="email" required>
+                <i class="bx bxs-user"></i>
+            </div>
+            <div class="input-box">
+                <input placeholder="Usuario" type="text" name="usuario">
+                <i class="bx bxs-user"></i>
+            </div>
+            <div class="input-box">
+                <input placeholder="Senha" type="password" name="passwd" id="passwd">
+                <i class="bx bxs-lock-alt"></i>
+            </div>
+            <div class="input-box">
+                <input placeholder="Confirmar senha" type="password" name="confirmpasswd" id="confirmpasswd">
+                <i class="bx bxs-lock-alt"></i>
+            </div>
+
+            <button type="submit" class="login">Cadastrar</button>
+
+            <!-- Área de cadastro de usuarios -->
+            <div class="register-link">
+                <p>Já tem uma conta?? <a href="login.html" class="link">Logar</a></p>
+            </div>
+
+        </form>
+
+    </main>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const form = document.getElementById('formCadastro');
+
+            form.addEventListener('submit', function (event) {
+
+                const passwd = document.getElementById('passwd').value;
+                const confirmpasswd = document.getElementById('confirmpasswd').value;
+
+                if (passwd !== confirmpasswd) {
+                    event.preventDefault(); // impede o envio do formulário
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Erro!',
+                        text: 'As senhas não conferem!',
+                        timer: 3000,
+                        showConfirmButton: false
+                    });
+                }
+            });
+        });
+
+        // printando as mensagens de erros no front
+
+        const params = new URLSearchParams(window.location.search);
+  const status = params.get('status');
+
+  if (status) {
+    let config = {
+      icon: 'error',
+      title: 'Erro!',
+      text: '',
+      timer: 3000,
+      showConfirmButton: false,
+    };
+
+    switch(status) {
+      case 'erro_senhas':
+        config.text = 'As senhas não conferem!';
+        break;
+      case 'erro_campos_vazios':
+        config.text = 'Por favor, preencha todos os campos!';
+        break;
+        case 'erro_email_invalido':
+        config.text = 'Formato de email inválido!';
+        break;
+        case 'erro_senha_minima':
+        config.text = 'Senha deve ter no mínimo 6 caracteres!';
+        break;
+        case 'erro_email':
+        config.text = 'E-mail já cadastrado!';
+        break;
+      default:
+        config.text = 'Erro desconhecido.';
+    }
+
+    Swal.fire(config);
+
+    // Remove o parâmetro da URL para não repetir o alerta ao atualizar
+    history.replaceState(null, '', window.location.pathname);
+  }
+    </script>
+</body>
+
+</html>

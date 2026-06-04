@@ -1,0 +1,232 @@
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400..700&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+    background: linear-gradient(135deg, #1e0038 0%, #00353f 100%);
+    overflow-x: hidden;
+}
+
+#background {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 0;
+    pointer-events: none;
+}
+
+main {
+    position: relative;
+    z-index: 1;
+}
+
+img {
+    height: 160px;
+    padding-left: 40px;
+}
+
+
+.container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    max-width: 420px;
+    padding: 30px;
+    margin: 20px;
+
+    border: 1px solid rgba(0, 255, 200, 0.2);
+    border-radius: 20px;
+    background: rgba(10, 18, 30, 0.6);
+    backdrop-filter: blur(12px);
+
+    color: #a0fff9;
+    box-shadow:
+        0 0 15px rgba(0, 255, 191, 0.2),
+        0 0 30px rgba(0, 255, 191, 0.08) inset;
+
+    transition: all 0.4s ease;
+}
+
+.container:hover {
+    border-color: rgba(0, 255, 200, 0.4);
+    box-shadow:
+        0 0 20px rgba(0, 255, 191, 0.4),
+        0 0 50px rgba(0, 255, 191, 0.1) inset;
+    transform: scale(1.01);
+}
+
+
+.section {
+    height: 350px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 25px;
+    width: 45%;
+    border-radius: 20px;
+    padding: 40px 30px;
+    background-color: rgba(10, 18, 30, 0.7);
+    box-shadow: 0 0 25px rgba(0, 255, 191, 0.15);
+    border: 1px solid rgba(0, 255, 191, 0.12);
+    text-align: center;
+}
+
+.section h1 {
+    font-size: 2.2rem;
+    color: #80ffe8;
+    text-shadow: 0 0 10px rgba(128, 255, 232, 0.6);
+}
+
+.section h3 {
+    font-size: 1.2rem;
+    color: #c2fff7;
+    font-weight: 400;
+    text-shadow: 0 0 6px rgba(0, 255, 191, 0.2);
+}
+
+
+.preview-cadastro {
+    text-decoration: none;
+    font-size: 1.1rem;
+    padding: 12px 32px;
+    background: rgba(0, 255, 191, 0.1);
+    border: 1px solid #00ffe5;
+    border-radius: 12px;
+    color: #a0fff9;
+    text-shadow: 0 0 3px #00ffe5;
+    box-shadow: 0 0 12px rgba(0, 255, 191, 0.2);
+    cursor: pointer;
+    transition: all 0.3s ease-in-out;
+}
+
+.preview-cadastro:hover {
+    background: linear-gradient(135deg, #00ffe5 0%, #00c9ff 100%);
+    color: #001e1d;
+    box-shadow: 0 0 24px rgba(0, 255, 200, 0.4);
+    transform: scale(1.05) translateY(-2px);
+}
+
+
+.input-box {
+    position: relative;
+    width: 100%;
+    margin: 10px 0;
+}
+
+.input-box input {
+    width: 100%;
+    height: 45px;
+    background-color: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(0, 255, 191, 0.2);
+    border-radius: 30px;
+    font-size: 16px;
+    color: #fff;
+    outline: none;
+    padding: 0 40px 0 15px;
+    transition: 0.3s;
+}
+
+.input-box input:focus {
+    border-color: #00ffe5;
+    box-shadow: 0 0 8px rgba(0, 255, 191, 0.3);
+}
+
+.input-box input::placeholder {
+    color: #c7c3c3;
+}
+
+.input-box i {
+    position: absolute;
+    right: 20px;
+    top: 12px;
+    color: #00ffe5;
+}
+
+
+.remember-forgot {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    margin-top: 10px;
+}
+
+.remember-forgot a {
+    text-decoration: none;
+    color: #aaa;
+    font-size: 0.9rem;
+}
+
+.remember-forgot a:hover {
+    text-decoration: underline;
+    color: #00ffe5;
+}
+
+
+.login {
+    width: 100%;
+    height: 40px;
+    border-radius: 40px;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 600;
+    color: #00ffe5;
+    background: rgba(0, 255, 191, 0.08);
+    border: 1px solid rgba(0, 255, 191, 0.3);
+    transition: 0.3s ease-in-out;
+}
+
+.login:hover {
+    background: linear-gradient(135deg, #00ffe5 0%, #00c9ff 100%);
+    color: #001e1d;
+    box-shadow: 0 0 15px rgba(0, 255, 191, 0.3);
+}
+
+.link {
+    text-decoration: none;
+    color: #928888;
+    font-size: 0.9rem;
+}
+
+.link:hover {
+    text-decoration: underline;
+    color: #00ffe5;
+}
+
+/* FAZENDO LAYOUT MOBILE COM MEDIA QUERYES */
+
+/* Seu CSS atual ... (deixe como está) */
+
+/* --- Adicione isso no final do seu CSS --- */
+@media (max-width: 600px) {
+  body {
+    flex-direction: column;
+    padding: 20px 10px;
+  }
+
+  .section {
+    display: none;
+  }
+  .container {
+    width: 90%;      /* aumenta largura no mobile */
+    max-width: none; /* remove limite máximo */
+    margin: 0 auto;  /* centraliza horizontalmente */
+    height: 70%;
+  }
+}
