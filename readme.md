@@ -224,12 +224,11 @@ database/nova-bank.sql
 
 Após importar o banco, registre um usuário normalmente e altere o campo `tipo_usuario` para `admin`.
 
-Exemplo:
-
 ```sql
 UPDATE usuarios
 SET tipo_usuario = 'admin'
 WHERE id = 1;
+```
 
 ---
 
